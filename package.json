@@ -1,0 +1,20 @@
+{
+  "name": "newsletter-growth-mcp",
+  "version": "1.0.0",
+  "description": "Newsletter Growth MCP for creators. Growth loops, 6-email welcome sequence architecture, subject-line auditing, list-metric interpretation, monetization readiness (own product, per-click sponsorships, flat placements).",
+  "main": "dist/main.js",
+  "type": "module",
+  "bin": { "newsletter-growth-mcp": "dist/main.js" },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "dev": "npx ts-node src/main.ts"
+  },
+  "keywords": ["mcp", "mcp-server", "ai-agent", "newsletter", "email-marketing", "growth", "sponsorships", "welcome-sequence", "kit", "convertkit"],
+  "author": "Elisabeth Hitz",
+  "license": "MIT",
+  "files": ["dist", "README.md"],
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.0.0" },
+  "devDependencies": { "@types/node": "^20.0.0", "typescript": "^5.3.0", "ts-node": "^10.9.0" },
+  "engines": { "node": ">=18.0.0" }
+}
