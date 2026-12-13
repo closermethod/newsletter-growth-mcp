@@ -36,7 +36,7 @@ Claude Desktop config:
 
 ## The Family
 
-Own the audience (this one) ← get seen ([content-hooks-mcp](https://github.com/closermethod/content-hooks-mcp)) ← get the reply ([outbound-engine-mcp](https://github.com/closermethod/outbound-engine-mcp)). Sponsorship deal terms live in [creator-deals-mcp](https://github.com/closermethod/creator-deals-mcp); inbox placement in [outreach-deliverability-mcp](https://github.com/closermethod/outreach-deliverability-mcp). Full catalog: [MCP Hub](https://elisabethhitz-mcp.netlify.app)
+Own the audience (this one) ← get seen ([content-hooks-mcp](https://github.com/closermethod/content-hooks-mcp)) ← get the reply ([outbound-engine-mcp](https://github.com/closermethod/outbound-engine-mcp)). Sponsorship deal terms live in [creator-deals-mcp](https://github.com/closermethod/creator-deals-mcp); inbox placement in [outreach-deliverability-mcp](https://github.com/closermethod/outreach-deliverability-mcp). Full catalog: [MCP Hub](https://mcp.elisabethhitz.com)
 
 ## Built By
 
