@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Newsletter Growth MCP Server v1.0
- * By Elisabeth Hitz — growth loops, welcome sequences, and monetization
+ * By Elisabeth Hitz, growth loops, welcome sequences, and monetization
  * readiness for the only audience you actually own.
  *
  * 6 tools for AI agents helping creators and operators build a list that
@@ -42,7 +42,7 @@ const GROWTH_LOOPS: Record<string, any> = {
   lead_magnet: {
     mechanism: "Specific artifact (swipe file, template, calculator) gated by email, promoted where your reach already is.",
     when_it_wins: "You have platform reach and zero list. Highest-converting cold loop there is.",
-    execution_rules: ["The magnet solves ONE sharp problem in under 10 minutes of the subscriber's time", "Artifact-named CTAs ('the 5 pitches') double vague ones ('my free guide')", "Deliver instantly AND by email — the email trains the open habit"],
+    execution_rules: ["The magnet solves ONE sharp problem in under 10 minutes of the subscriber's time", "Artifact-named CTAs ('the 5 pitches') double vague ones ('my free guide')", "Deliver instantly AND by email, the email trains the open habit"],
     failure_mode: "A magnet broader than your paid offer. It attracts an audience your product can't serve."
   },
   social_repurpose: {
@@ -54,19 +54,19 @@ const GROWTH_LOOPS: Record<string, any> = {
   cross_promo: {
     mechanism: "Newsletter swap: you recommend theirs, they recommend yours. Audience-adjacent, not audience-identical.",
     when_it_wins: "500+ engaged subscribers (enough to offer real value back).",
-    execution_rules: ["Swap with lists your size ±2x — asymmetric swaps breed resentment", "Write their blurb in YOUR voice; house-voice recs out-convert pasted copy", "Track with distinct links; a swap that sends 5 clicks isn't a channel"],
+    execution_rules: ["Swap with lists your size ±2x, asymmetric swaps breed resentment", "Write their blurb in YOUR voice; house-voice recs out-convert pasted copy", "Track with distinct links; a swap that sends 5 clicks isn't a channel"],
     failure_mode: "Swapping with audience-identical lists (you share subscribers already) instead of adjacent ones."
   },
   referral: {
     mechanism: "Subscribers earn artifacts for referrals (1 referral = X, 5 = Y).",
     when_it_wins: "1k+ engaged list with a strong content promise. Below that, the math rarely moves.",
-    execution_rules: ["Rewards are content artifacts (vault access, swipe files), not merch", "First reward at ONE referral — friction kills referral programs more than reward quality"],
+    execution_rules: ["Rewards are content artifacts (vault access, swipe files), not merch", "First reward at ONE referral, friction kills referral programs more than reward quality"],
     failure_mode: "Launching it too early and reading the silence as failure. It's a multiplier, not a starter."
   },
   sponsorship_swap: {
-    mechanism: "Free ad slot in yours for a slot in theirs — the paid-sponsorship mechanic used as a growth trade.",
+    mechanism: "Free ad slot in yours for a slot in theirs, the paid-sponsorship mechanic used as a growth trade.",
     when_it_wins: "You already run a sponsor slot format and can trade inventory instead of cash.",
-    execution_rules: ["Same placement quality you'd sell — burying trades teaches partners you bury sponsors", "Trade with lists whose readers match your WHO, not just whose size matches"],
+    execution_rules: ["Same placement quality you'd sell, burying trades teaches partners you bury sponsors", "Trade with lists whose readers match your WHO, not just whose size matches"],
     failure_mode: "Treating it as filler. Every slot trains readers whether slots are worth reading."
   }
 };
@@ -80,11 +80,11 @@ const WELCOME_SEQUENCE = {
     { email: 1, timing: "instant", job: "DELIVER the promised artifact + one-line who you are + set the cadence expectation. Nothing else. No pitch.", subject_shape: "Your [artifact name] is here" },
     { email: 2, timing: "day 1", job: "RECEIPT story: the strongest proof behind why you're worth reading. Story format, one lesson.", subject_shape: "How [specific result] actually happened" },
     { email: 3, timing: "day 3", job: "QUICK WIN: one immediately usable tactic. Establishes 'opening = getting value'.", subject_shape: "[Specific tactic] in [timeframe]" },
-    { email: 4, timing: "day 5", job: "SEGMENT: ask one question or offer two artifact paths — the reply/click tells you who they are.", subject_shape: "Quick question" },
+    { email: 4, timing: "day 5", job: "SEGMENT: ask one question or offer two artifact paths, the reply/click tells you who they are.", subject_shape: "Quick question" },
     { email: 5, timing: "day 7", job: "SOFT OFFER: the paid thing, framed as the obvious next step for the segment that engaged. One CTA.", subject_shape: "If [magnet] helped, this is the full version" },
     { email: 6, timing: "day 10", job: "CLOSE THE LOOP: last-call framing on the offer + fold into the regular cadence. Honest scarcity only.", subject_shape: "Last note on [offer]" }
   ],
-  rules: ["One job per email — a delivery email that also pitches does neither", "Plain text over designed templates for creator lists; it reads personal and dodges promo tabs", "Every email replies-welcome; replies are deliverability gold and segment data"]
+  rules: ["One job per email, a delivery email that also pitches does neither", "Plain text over designed templates for creator lists; it reads personal and dodges promo tabs", "Every email replies-welcome; replies are deliverability gold and segment data"]
 };
 
 // =====================================================
@@ -94,7 +94,7 @@ const SUBJECT_SPAM = ["free!!!", "act now", "limited time", "100% free", "cash",
 
 function auditSubjectLine(subject: string) {
   const issues: any[] = [];
-  if (subject.length > 55) issues.push({ rule: "length", detail: `${subject.length} chars — mobile clients truncate around ~40-55. Front-load the hook.` });
+  if (subject.length > 55) issues.push({ rule: "length", detail: `${subject.length} chars, mobile clients truncate around ~40-55. Front-load the hook.` });
   if (subject.length < 15) issues.push({ rule: "too_short", detail: "Under ~15 chars rarely carries a curiosity hook. Short works only when the word itself is loaded.", severity: "consider" });
   if ((subject.match(/[A-Z]{4,}/g) || []).length) issues.push({ rule: "all_caps", detail: "ALL-CAPS words raise spam scoring and read as shouting." });
   if ((subject.match(/!/g) || []).length > 1) issues.push({ rule: "exclamations", detail: "Multiple exclamation marks: spam signal." });
@@ -135,7 +135,7 @@ const METRIC_READS: Record<string, any> = {
     diagnostic: "Unsubs after a launch sequence are the cost of selling; unsubs after value sends are a promise problem."
   },
   reply_rate: {
-    healthy: "Any consistent replies at all — most lists get none. Replies are deliverability gold and segment data",
+    healthy: "Any consistent replies at all, most lists get none. Replies are deliverability gold and segment data",
     warning: "Zero replies ever = broadcast-shaped content with no reply hooks",
     diagnostic: "Ask ONE answerable question per send. Reply volume follows question quality."
   }
@@ -180,7 +180,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "audit_subject_line",
-      description: "Audit an email subject line: mobile truncation length, all-caps, spam phrases, fake Re:/Fwd:, specificity. Returns PASS/NEEDS WORK.",
+      description: "Audit an email subject line: mobile truncation length, all-caps, spam phrases, fake Re:/Fwd: specificity. Returns PASS/NEEDS WORK.",
       inputSchema: { type: "object", properties: { subject: { type: "string" } }, required: ["subject"] }
     },
     {
@@ -238,7 +238,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   }
   if (name === "get_full_pack") {
     return wrap({
-      pack: "Newsletter Growth MCP — Complete Library v1.0",
+      pack: "Newsletter Growth MCP. Complete Library v1.0",
       author: "Elisabeth Hitz",
       modules: { growth_loops: GROWTH_LOOPS, welcome_sequence: WELCOME_SEQUENCE, metric_reads: METRIC_READS }
     });
